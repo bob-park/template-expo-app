@@ -25,14 +25,14 @@ const toastConfig: ToastConfig = {
   selectedToast: ({ text1, text2 }) => (
     <View className="mt-4 w-full px-5">
       <View
-        className="flex w-full flex-col items-center gap-1 rounded-2xl border-[1px] border-gray-100 bg-gray-50 px-8 py-4 dark:border-gray-800 dark:bg-gray-950"
+        className="rounded-container border-divider bg-surface dark:border-divider-dark dark:bg-surface-dark flex w-full flex-col items-center gap-1 border-[1px] px-8 py-4"
         style={{ shadowColor: '#000', shadowOpacity: 0.15, shadowOffset: { width: 2, height: 4 } }}
       >
         <View className="w-full">
-          <Text className="text-base font-bold dark:text-white">{text1}</Text>
+          <Text className="text-content dark:text-content-dark text-base font-semibold">{text1}</Text>
         </View>
         <View className="w-full">
-          <Text className="text-sm text-gray-500 dark:text-gray-500">{text2}</Text>
+          <Text className="text-content-secondary dark:text-content-secondary-dark text-sm">{text2}</Text>
         </View>
       </View>
     </View>

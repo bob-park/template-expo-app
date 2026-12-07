@@ -2,8 +2,8 @@ import { Text, View } from 'react-native';
 
 export default function Schedule() {
   return (
-    <View className="flex size-full items-center justify-center bg-white dark:bg-black">
-      <Text className="text-black dark:text-white">Schedule</Text>
+    <View className="bg-body dark:bg-body-dark flex size-full items-center justify-center">
+      <Text className="text-content dark:text-content-dark">Schedule</Text>
     </View>
   );
 }

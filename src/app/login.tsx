@@ -10,11 +10,11 @@ import { MaterialIcons } from '@expo/vector-icons';
 
 import SplashLottie from '@/assets/lotties/splash-lottie.json';
 import { AuthContext, discovery, redirectUri } from '@/shared/providers/auth/AuthProvider';
-import { ThemeContext } from '@/shared/providers/theme/ThemeProvider';
 import delay from '@/utils/delay';
 
 import cx from 'classnames';
 import LottieView from 'lottie-react-native';
+import { useColorScheme } from 'nativewind';
 
 WebBrowser.maybeCompleteAuthSession();
 
@@ -23,12 +23,14 @@ const { clientId, clientSecret } = Constants.expoConfig?.extra?.auth ?? {};
 export default function LoginPage() {
   // context
   const { onLoggedIn } = useContext(AuthContext);
-  const { theme } = useContext(ThemeContext);
 
   // state
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
 
   // hooks
+  const { colorScheme } = useColorScheme();
+  const isDark = colorScheme === 'dark';
+
   const [request, response, promptAsync] = useAuthRequest(
     {
       clientId,
@@ -70,19 +72,19 @@ export default function LoginPage() {
   }, [response]);
 
   return (
-    <View className="flex size-full flex-col items-center justify-center gap-10 bg-white p-10 dark:bg-black">
+    <View className="bg-body dark:bg-body-dark flex size-full flex-col items-center justify-center gap-10 p-10">
       <View className="flex flex-col items-center justify-center">
         <LottieView style={{ width: 150, height: 150 }} source={SplashLottie} autoPlay loop />
 
         <View className="">
-          <Text className="text-4xl font-bold text-blue-500 dark:text-blue-300">Template Expo App</Text>
+          <Text className="text-content dark:text-content-dark text-4xl font-semibold">Template Expo App</Text>
         </View>
       </View>
       <View className="w-[80%]">
         <TouchableOpacity
-          className={cx('flex flex-row items-center justify-center gap-2 rounded-2xl p-4', {
-            'bg-black dark:bg-white': !isLoggingIn,
-            'bg-gray-500 dark:bg-gray-400': isLoggingIn,
+          className={cx('rounded-element flex flex-row items-center justify-center gap-2 p-4', {
+            'bg-accent dark:bg-accent-dark': !isLoggingIn,
+            'bg-accent-muted dark:bg-accent-muted-dark': isLoggingIn,
           })}
           disabled={isLoggingIn}
           onPress={() => {
@@ -92,11 +94,18 @@ export default function LoginPage() {
           }}
         >
           {isLoggingIn ? (
-            <ActivityIndicator size="small" color={theme !== 'light' ? '#d1d5db' : '#4b5563'} />
+            <ActivityIndicator size="small" color={isDark ? '#ffffff' : '#000000'} />
           ) : (
-            <MaterialIcons name="login" size={24} color={theme !== 'light' ? 'white' : 'black'} />
+            <MaterialIcons name="login" size={24} color={isDark ? '#111111' : '#ffffff'} />
           )}
-          <Text className="text-xl font-bold text-white dark:text-black">{isLoggingIn ? '로그인 중' : '로그인'}</Text>
+          <Text
+            className={cx('text-xl font-semibold', {
+              'text-on-accent dark:text-on-accent-dark': !isLoggingIn,
+              'text-content dark:text-content-dark': isLoggingIn,
+            })}
+          >
+            {isLoggingIn ? '로그인 중' : '로그인'}
+          </Text>
         </TouchableOpacity>
       </View>
     </View>
