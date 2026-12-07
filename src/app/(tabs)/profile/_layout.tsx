@@ -4,7 +4,7 @@ import { Stack } from 'expo-router';
 
 export default function ProfileLayout() {
   return (
-    <View className="flex size-full bg-gray-50 dark:bg-gray-950">
+    <View className="bg-body dark:bg-body-dark flex size-full">
       <Stack screenOptions={{ headerShown: false }} />
     </View>
   );

@@ -28,23 +28,23 @@ export default function Info() {
   const { onLogout } = use(AuthContext);
 
   return (
-    <View className="flex size-full items-center justify-center gap-10 dark:bg-black">
-      <Text>My Info</Text>
+    <View className="bg-body dark:bg-body-dark flex size-full items-center justify-center gap-10">
+      <Text className="text-content dark:text-content-dark">My Info</Text>
 
       <View className="w-full flex-col">
         {THEME_OPTIONS.map((option, index) => (
           <View key={option.key}>
             <TouchableOpacity
               className={cx(`flex flex-row items-center gap-3 px-4 py-4`, {
-                'bg-black dark:bg-white': theme === option.key,
+                'bg-accent dark:bg-accent-dark': theme === option.key,
               })}
               onPress={() => onUpdateTheme(option.key as ThemePreference)}
             >
               {/* label */}
               <Text
                 className={cx('flex-1 text-[15px] font-semibold', {
-                  'text-white dark:text-black': theme === option.key,
-                  'text-black dark:text-white': theme !== option.key,
+                  'text-on-accent dark:text-on-accent-dark': theme === option.key,
+                  'text-content dark:text-content-dark': theme !== option.key,
                 })}
               >
                 {option.label}
@@ -54,7 +54,7 @@ export default function Info() {
               {theme === option.key && (
                 <Text
                   className={cx({
-                    'text-white dark:text-black': theme === option.key,
+                    'text-on-accent dark:text-on-accent-dark': theme === option.key,
                   })}
                 >
                   체크
@@ -69,7 +69,7 @@ export default function Info() {
 
       <View className="w-full flex-col">
         <TouchableOpacity className="flex flex-row items-center gap-3 px-4 py-4" onPress={onLogout}>
-          <Text>로그아웃</Text>
+          <Text className="text-content dark:text-content-dark">로그아웃</Text>
         </TouchableOpacity>
       </View>
     </View>

@@ -8,10 +8,10 @@ export default function NotFound() {
 
   return (
     <View className="flex size-full flex-col items-center justify-center">
-      <Text>Not Found</Text>
+      <Text className="text-content dark:text-content-dark">Not Found</Text>
 
       <TouchableOpacity className="mt-20 w-32 rounded-2xl" onPress={() => router.back()}>
-        <Text className="text-2xl text-sky-600">Go to Back</Text>
+        <Text className="text-accent dark:text-accent-dark text-2xl">Go to Back</Text>
       </TouchableOpacity>
     </View>
   );
