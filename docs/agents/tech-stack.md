@@ -9,9 +9,9 @@ related:
 
 # Tech Stack & Requirements
 
-> Expo SDK 58 + React Native 0.88 (RC) + React 19.3, TypeScript ~6.0 strict. expo-router ~58 + NativeWind v5(Tailwind 4) + TanStack Query v5 + ky + zustand v5 + i18next + dayjs. Yarn 4, Node (mise).
+> Expo SDK 58 + React Native 0.88 + React 19.3, TypeScript ~6.0 strict. expo-router ~58 + NativeWind v5(Tailwind 4) + TanStack Query v5 + ky + zustand v5 + i18next + dayjs. Yarn 4, Node (mise).
 
-- **Framework:** Expo SDK 58, React Native 0.88 (RC), React 19.3
+- **Framework:** Expo SDK 58, React Native 0.88, React 19.3
 - **Language:** TypeScript ~6.0 (`strict: true`)
 - **Routing:** expo-router ~58 (file-based, typed routes)
 - **Styling:** NativeWind v5 (Tailwind CSS v4)
