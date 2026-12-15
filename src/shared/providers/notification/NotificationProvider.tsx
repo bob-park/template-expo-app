@@ -142,7 +142,10 @@ export default function NotificationProvider({ children }: Readonly<{ children: 
       .catch((err) => console.error(err));
 
     isLoggedIn &&
-      createUserNotification({ type: Device.osName === 'iOS' ? 'IOS' : 'ANDROID', notificationToken: token || '' });
+      createUserNotification({
+        type: ['iOS', 'iPadOS'].includes(Device.osName ?? '') ? 'IOS' : 'ANDROID',
+        notificationToken: token || '',
+      });
   };
 
   const handleUpdateUserProviderId = (id: string) => {
