@@ -27,19 +27,30 @@ const RootStackLayout = () => {
   const isDark = colorScheme === 'dark';
 
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: isDark ? '#1b1b1b' : '#f1f1f1' } }}>
-      {/*
+    <>
+      {/* Android 용. 'auto' 는 앱 테마가 아니라 RN useColorScheme 을 따라 시스템 테마가 남을 수 있다 */}
+      <StatusBar style={isDark ? 'light' : 'dark'} animated />
+      {/* iOS 는 react-native-screens 가 상단 바를 쥔다: 지정하지 않으면 'auto' 가 앱이 아닌 시스템 테마로 계산된다 */}
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          statusBarStyle: isDark ? 'light' : 'dark',
+          contentStyle: { backgroundColor: isDark ? '#1b1b1b' : '#f1f1f1' },
+        }}
+      >
+        {/*
         가드에 막혔을 때 갈 곳을 명시한다. 생략하면 expo-router 가 첫 화면을 자동으로 고르는데,
         (tabs) 레이아웃이 _layout.ios.tsx 처럼 플랫폼 파일이면 '/(tabs)/_layout.ios' 로 이동해 404 가 된다.
       */}
-      <Stack.Protected guard={isLoggedIn} redirectTo="/login">
-        <Stack.Screen name="(tabs)" />
-      </Stack.Protected>
-      <Stack.Protected guard={!isLoggedIn} redirectTo="/">
-        <Stack.Screen name="login" />
-        <Stack.Screen name="callback" />
-      </Stack.Protected>
-    </Stack>
+        <Stack.Protected guard={isLoggedIn} redirectTo="/login">
+          <Stack.Screen name="(tabs)" />
+        </Stack.Protected>
+        <Stack.Protected guard={!isLoggedIn} redirectTo="/">
+          <Stack.Screen name="login" />
+          <Stack.Screen name="callback" />
+        </Stack.Protected>
+      </Stack>
+    </>
   );
 };
 
@@ -51,7 +62,6 @@ export default function RootLayout() {
           <AuthProvider>
             <NotificationProvider>
               <AnimateAppLoader>
-                <StatusBar style="auto" animated />
                 <RootStackLayout />
               </AnimateAppLoader>
             </NotificationProvider>
